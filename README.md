@@ -1,15 +1,16 @@
-# abot
+# abot — Miko Chan AI Companion
 
-Server chatbot sederhana untuk pembelajaran. Client mengirim pertanyaan lewat parameter GET `input` beserta API key pada parameter `key`, lalu server membalas dengan JSON berisi jawaban yang paling mirip dari basis pengetahuan `data.json`.
+Server chatbot sederhana berbasis PHP (`abot`) beserta aplikasi klien mobile/web berbasis **Flutter** (**Miko Chan**). Client mengirim pertanyaan lewat parameter GET `input` beserta API key pada parameter `key`, lalu server membalas dengan JSON berisi jawaban yang paling mirip dari basis pengetahuan `data.json`.
 
 ## Struktur file
 
-| File | Peran |
+| File / Folder | Peran |
 |---|---|
 | `index.php` | Endpoint HTTP (API server). Validasi method, parameter, API key, lalu kirim jawaban JSON |
 | `funcs.php` | Logika inti: baca data, normalisasi teks, cari jawaban terdekat |
 | `data.json` | Basis pengetahuan berupa daftar `input` → beberapa `response` |
 | `test.php` | Klien uji berbasis terminal (CLI), bukan bagian dari server |
+| `frontend/` | Aplikasi klien **Flutter** (**Miko Chan**) yang terhubung ke API `index.php` |
 
 ## Cara pakai
 
@@ -118,3 +119,96 @@ Jalankan dengan:
 ```bash
 php test.php
 ```
+
+---
+
+## Frontend Flutter (`frontend/` — Miko Chan)
+
+Aplikasi klien Flutter bertema karakter anime **Miko Chan** (21 tahun, pecinta berkebun dan budidaya jamur) dengan palet warna **Midnight Navy (`#071B2B`)**, **Teal (`#167D8D`)**, **Ice Cyan (`#B9E4E8`)**, dan **Matte Off-White (`#EEEEEE`)**.
+
+### Fitur Utama
+- **Home (`home_screen.dart`)**:
+  - Indikator status koneksi server (`Online` / `Offline`), avatar Miko Chan, dan tombol **Start Chat**.
+  - Kartu **Tentang Miko Chan** berisi banner ilustrasi (bisa diklik / ikon kaca pembesar untuk *zoom* ukuran penuh), biodata singkat, serta daftar *Fun Facts*.
+  - **Quick Topics** untuk langsung memulai percakapan dengan satu ketukan.
+- **Chat AI (`chat_screen.dart`)**:
+  - Bubble chat responsif dengan animasi mengetik (`TypingBubble`) dan animasi munculnya pesan.
+  - *Quick-reply chips* di atas kolom input, tombol salin teks, serta penanganan error HTTP (`400`, `401`, `405`, `500`) dan timeout.
+  - Toggle **`{ } JSON`** untuk melihat payload JSON asli dari server `index.php` beserta HTTP status code.
+- **History (`history_screen.dart`)**:
+  - Riwayat obrolan tersimpan secara lokal menggunakan `SharedPreferences`.
+  - Dikelompokkan otomatis per tanggal (`Hari Ini`, `Kemarin`, dst.) dalam kartu *expandable* yang dapat dibuka untuk melihat percakapan hari tersebut.
+- **Settings (`settings_screen.dart`)**:
+  - Uji koneksi server (*Server Status*), ubah **Endpoint URL** dan **API Key** (dilengkapi ikon mata untuk menampilkan/menyembunyikan key).
+  - Toggle **Dark Mode** / **Light Mode**, **Raw JSON**, dan **Save History** yang baru diterapkan dan disimpan setelah menekan tombol **Save**.
+
+### Struktur Folder `frontend/`
+
+```text
+frontend/
+├── assets/
+│   └── images/
+│       ├── miko_chan.png            # Avatar profil Miko Chan
+│       └── miko_illustration.png    # Banner ilustrasi berkebun Miko Chan
+├── pubspec.yaml                     # Dependensi: http, provider, shared_preferences, google_fonts
+└── lib/
+    ├── main.dart                    # Entry point, Provider & ThemeMode setup
+    ├── theme/
+    │   └── app_theme.dart           # Palet warna Light/Dark Mode & tipografi
+    ├── models/
+    │   └── chat_message.dart        # Model data pesan chat & payload JSON
+    ├── services/
+    │   └── abot_api_service.dart    # HTTP GET client ke index.php
+    ├── providers/
+    │   └── chat_providers.dart      # State management & penyimpanan SharedPreferences
+    ├── widgets/
+    │   ├── miko_avatar.dart         # Widget foto profil bulat dengan stroke
+    │   ├── chat_bubble.dart         # Bubble chat user/bot & blok Raw JSON
+    │   ├── typing_bubble.dart       # Animasi indikator mengetik
+    │   └── floating_nav_bar.dart    # Bottom navigation bar mengambang
+    └── screens/
+        ├── main_shell.dart          # Kerangka navigasi 4 tab utama
+        ├── home_screen.dart         # Halaman Home, biodata, & banner ilustrasi
+        ├── chat_screen.dart         # Halaman percakapan dengan Miko Chan
+        ├── history_screen.dart      # Riwayat chat dikelompokkan per tanggal
+        └── settings_screen.dart     # Pengaturan API, tema, & preferensi
+```
+
+### Cara Menjalankan Aplikasi Lengkap
+
+1. **Jalankan Backend PHP** di folder root `responsi-abot-web`:
+
+   ```bash
+   php -S 0.0.0.0:8000
+   ```
+
+2. **Jalankan Frontend Flutter** di folder `frontend/`:
+
+   ```bash
+   cd frontend
+   flutter pub get
+   flutter run
+   ```
+
+> **Catatan URL Endpoint:**
+> - **Chrome / Windows Desktop:** otomatis menggunakan `http://localhost:8000/index.php`.
+> - **Android Emulator:** otomatis menggunakan `http://10.0.2.2:8000/index.php`.
+> - **Perangkat Fisik:** ubah **Endpoint URL** di menu **Settings** ke IP lokal laptop (misal `http://192.168.1.x:8000/index.php`) lalu tekan **Save**.
+
+---
+
+## Tim Pengembang
+
+**Kelompok Pasukan Rongawi Kuno** — Kelas `25S1IF02`  
+Program Studi Informatika, Fakultas Ilmu Komputer  
+**Universitas Amikom Yogyakarta** (Mata Kuliah Pemrograman Mobile — ST407)
+
+| Nama | NIM |
+|---|---|
+| Bernardus Mariotanalan Wihanaputra | 25.11.6352 |
+| Yoga Setia Triputra | 25.11.6394 |
+| Alvin Nur Rohman | 25.11.6362 |
+| Nadzifah Anindya Noor Zakiah | 25.11.6385 |
+
+*Dosen Pengampu: Bayu Setiaji, M.Kom.*
+
