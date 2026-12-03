@@ -24,6 +24,8 @@ class ChatProvider extends ChangeNotifier {
   bool _isTyping = false;
   bool _isConnected = false;
   int _lastHttpStatus = 0;
+  bool _isDarkMode = false;
+  bool get isDarkMode => _isDarkMode;
 
   final List<ChatMessage> _messages = [];
 
@@ -42,6 +44,7 @@ class ChatProvider extends ChangeNotifier {
     _apiKey = prefs.getString('api_key') ?? 'qna-st407';
     _showRawJson = prefs.getBool('show_raw_json') ?? false;
     _saveHistory = prefs.getBool('save_history') ?? true;
+    _isDarkMode = prefs.getBool('dark_mode') ?? false;
 
     if (_saveHistory) {
       final raw = prefs.getString('chat_history');
@@ -86,11 +89,18 @@ class ChatProvider extends ChangeNotifier {
     _isTyping = true;
     notifyListeners();
 
+    final sw = Stopwatch()..start();
     final res = await _apiService.sendQuery(
       baseUrl: _baseUrl,
       apiKey: _apiKey,
       input: trimmed,
     );
+
+    const minTypingMs = 550;
+    final remaining = minTypingMs - sw.elapsedMilliseconds;
+    if (remaining > 0) {
+      await Future.delayed(Duration(milliseconds: remaining));
+    }
 
     _isConnected = res.success;
     _lastHttpStatus = res.statusCode;
@@ -131,17 +141,20 @@ class ChatProvider extends ChangeNotifier {
   Future<void> saveSettings({
     required String baseUrl,
     required String apiKey,
+    required bool isDarkMode,
     required bool showRawJson,
     required bool saveHistory,
   }) async {
     _baseUrl = baseUrl.trim();
     _apiKey = apiKey.trim();
+    _isDarkMode = isDarkMode;
     _showRawJson = showRawJson;
     _saveHistory = saveHistory;
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('base_url', _baseUrl);
     await prefs.setString('api_key', _apiKey);
+    await prefs.setBool('dark_mode', _isDarkMode);
     await prefs.setBool('show_raw_json', _showRawJson);
     await prefs.setBool('save_history', _saveHistory);
 
@@ -180,5 +193,13 @@ class ChatProvider extends ChangeNotifier {
   String _formatTimeNow() {
     final now = DateTime.now();
     return '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
+  }
+
+  void toggleDarkMode([bool? value]) {
+    _isDarkMode = value ?? !_isDarkMode;
+    SharedPreferences.getInstance().then(
+      (p) => p.setBool('dark_mode', _isDarkMode),
+    );
+    notifyListeners();
   }
 }

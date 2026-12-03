@@ -10,22 +10,34 @@ class MikoAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: Image.asset(
-        'assets/images/miko_chan.png',
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => Container(
+    final borderColor = AppTheme.isDark(context)
+        ? AppColors.iceCyan.withAlpha(140)
+        : AppColors.primary.withAlpha(120);
+
+    return Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: borderColor, width: 1.8),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.asset(
+          'assets/images/miko_chan.png',
           width: size,
           height: size,
-          color: AppColors.midnightNavy,
-          alignment: Alignment.center,
-          child: Icon(
-            Icons.smart_toy_rounded,
-            color: AppColors.iceCyan,
-            size: size * 0.5,
+          fit: BoxFit.cover,
+          alignment: Alignment.topCenter,
+          errorBuilder: (_, _, _) => Container(
+            width: size,
+            height: size,
+            color: AppColors.midnightNavy,
+            alignment: Alignment.center,
+            child: Icon(
+              Icons.smart_toy_rounded,
+              color: AppColors.iceCyan,
+              size: size * 0.5,
+            ),
           ),
         ),
       ),
