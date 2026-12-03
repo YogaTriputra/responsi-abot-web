@@ -24,3 +24,4 @@ flutter:
   assets:
     - assets/images/miko_chan.png
     - assets/images/miko_illustration.png
+    - assets/images/miko_anim/

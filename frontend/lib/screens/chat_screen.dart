@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/chat_providers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/chat_bubble.dart';
+import '../widgets/miko_animated_stage.dart';
 import '../widgets/miko_avatar.dart';
 import '../widgets/typing_bubble.dart';
 
@@ -107,6 +108,14 @@ class _ChatScreenState extends State<ChatScreen> {
       ),
       body: Column(
         children: [
+          MikoAnimatedStage(
+            mood: chat.mood,
+            isTalking: chat.isTalking,
+            isTyping: chat.isTyping,
+            interactionTick: chat.interactionTick,
+            reactionHint: chat.reactionHint,
+            onTap: chat.triggerTapReaction,
+          ),
           Expanded(
             child: ListView.builder(
               controller: _scrollController,
