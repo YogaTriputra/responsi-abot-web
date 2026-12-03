@@ -96,6 +96,48 @@
         ]
     },
     {
+        "input": "suhu ideal budidaya jamur",
+        "response": [
+            "Suhu ideal di kumbung atau rak jamur biasanya sekitar 22 sampai 28 derajat Celsius agar miselium dan tubuh buah tumbuh optimal!",
+            "Jamur paling suka udara sejuk di kisaran 22–28°C. Kalau terlalu panas, biasanya aku nyalakan kipas dan semprotan kabut halus."
+        ]
+    },
+    {
+        "input": "kelembapan ideal jamur",
+        "response": [
+            "Kelembapan udara yang bagus untuk budidaya jamur sekitar 80% sampai 90% RH supaya baglog tidak kering.",
+            "Aku selalu menjaga kelembapan rak jamur di angka 80–90% menggunakan mist maker atau penyemprotan air halus."
+        ]
+    },
+    {
+        "input": "cara menjaga kelembapan kumbung jamur",
+        "response": [
+            "Bisa pakai mist maker atau humidifier otomatis yang dikontrol relay saat sensor kelembapan turun di bawah 80%!",
+            "Selain disemprot kabut halus 2–3 kali sehari, aku juga pakai sensor suhu & kelembapan supaya kondisi rak jamur selalu terpantau."
+        ]
+    },
+    {
+        "input": "sensor untuk pantau jamur",
+        "response": [
+            "Biasanya untuk memantau suhu dan kelembapan rumah jamur dipakai sensor DHT22 atau DHT11 yang terhubung ke mikrokontroler seperti ESP32!",
+            "Dengan sensor DHT22 dan ESP32, kondisi suhu dan kelembapan rak jamur bisa dipantau real-time dan memicu mist maker atau kipas otomatis."
+        ]
+    },
+    {
+        "input": "cara panen jamur tiram",
+        "response": [
+            "Panen saat tepi tudung jamur mulai mekar penuh sebelum menggulung ke atas—cabut perlahan sampai ke pangkal agar baglog tetap bersih!",
+            "Tarik rumpun jamur perlahan dari pangkalnya, lalu bersihkan sisa akar di mulut baglog supaya bisa tumbuh lagi di panen berikutnya."
+        ]
+    },
+    {
+        "input": "apa bedanya jamur tiram dan shiitake",
+        "response": [
+            "Jamur tiram teksturnya lembut dan tumbuh cepat di baglog serbuk kayu, sedangkan shiitake aromanya lebih kuat, dagingnya tebal, dan gurih banget buat sup!",
+            "Jamur tiram cocok untuk pemula karena perawatannya mudah, sementara shiitake butuh suhu sedikit lebih sejuk tapi rasanya kaya umami."
+        ]
+    },
+    {
         "input": "apa makanan favoritmu",
         "response": [
             "Makanan favoritku sup jamur shiitake hangat pakai sayuran segar hasil panen kebun sendiri!",
