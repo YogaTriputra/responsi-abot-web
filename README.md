@@ -6,11 +6,11 @@ Server chatbot sederhana berbasis PHP (`abot`) beserta aplikasi klien mobile/web
 
 | File / Folder | Peran |
 |---|---|
-| `index.php` | Endpoint HTTP (API server). Validasi method, parameter, API key, lalu kirim jawaban JSON |
-| `funcs.php` | Logika inti: baca data, normalisasi teks, cari jawaban terdekat |
-| `data.json` | Basis pengetahuan berupa daftar `input` → beberapa `response` |
-| `test.php` | Klien uji berbasis terminal (CLI), bukan bagian dari server |
-| `frontend/` | Aplikasi klien **Flutter** (**Miko Chan**) yang terhubung ke API `index.php` |
+| `backend/index.php` | Endpoint HTTP (API server). Validasi method, parameter, API key, lalu kirim jawaban JSON |
+| `backend/funcs.php` | Logika inti: baca data, normalisasi teks, cari jawaban terdekat |
+| `backend/data.json` | Basis pengetahuan bertema Miko Chan berupa daftar `input` → beberapa `response` |
+| `backend/test.php` | Klien uji berbasis terminal (CLI), bukan bagian dari server |
+| `frontend/` | Aplikasi klien **Flutter** (**Miko Chan**) yang terhubung ke API `backend/index.php` |
 
 ## Cara pakai
 
@@ -176,9 +176,10 @@ frontend/
 
 ### Cara Menjalankan Aplikasi Lengkap
 
-1. **Jalankan Backend PHP** di folder root `responsi-abot-web`:
+1. **Jalankan Backend PHP** di folder `backend/`:
 
    ```bash
+   cd backend
    php -S 0.0.0.0:8000
    ```
 
