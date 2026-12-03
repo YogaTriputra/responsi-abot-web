@@ -2,7 +2,29 @@
 
 Server chatbot sederhana berbasis PHP (`abot`) beserta aplikasi klien mobile/web berbasis **Flutter** (**Miko Chan**). Client mengirim pertanyaan lewat parameter GET `input` beserta API key pada parameter `key`, lalu server membalas dengan JSON berisi jawaban yang paling mirip dari basis pengetahuan `data.json`.
 
-## Struktur file
+## Struktur Folder
+
+```text
+responsi-abot-web/
+├── README.md
+├── .gitignore
+├── backend/                     # API Server Chatbot (PHP)
+│   ├── index.php                # Endpoint HTTP (validasi method, key, input, JSON output)
+│   ├── funcs.php                # Normalisasi teks & pencarian jawaban terdekat (similar_text)
+│   ├── data.json                # Basis pengetahuan Q&A bertema Miko Chan
+│   └── test.php                 # Klien uji berbasis CLI
+└── frontend/                    # Aplikasi Mobile/Web (Flutter — Miko Chan)
+    ├── pubspec.yaml             # Dependensi: http, provider, shared_preferences, google_fonts
+    ├── assets/images/           # Avatar (miko_chan.png) & banner (miko_illustration.png)
+    └── lib/
+        ├── main.dart            # Entry point, Provider & ThemeMode
+        ├── theme/               # Palet Light/Dark Mode & tipografi
+        ├── models/              # Model ChatMessage
+        ├── services/            # HTTP GET client ke backend/index.php
+        ├── providers/           # ChatProvider & penyimpanan SharedPreferences
+        ├── widgets/             # MikoAvatar, ChatBubble, TypingBubble, FloatingNavBar
+        └── screens/             # MainShell, HomeScreen, ChatScreen, HistoryScreen, SettingsScreen
+```
 
 | File / Folder | Peran |
 |---|---|
