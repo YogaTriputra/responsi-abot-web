@@ -15,14 +15,14 @@ responsi-abot-web/
 │   └── test.php                 # Klien uji berbasis CLI
 └── frontend/                    # Aplikasi Mobile/Web (Flutter — Miko Chan)
     ├── pubspec.yaml             # Dependensi: http, provider, shared_preferences, google_fonts
-    ├── assets/images/           # Avatar (miko_chan.png) & banner (miko_illustration.png)
+    ├── assets/images/           # Avatar (miko_chan.png), banner (miko_illustration.png), & sprite animasi (miko_anim/)
     └── lib/
         ├── main.dart            # Entry point, Provider & ThemeMode
         ├── theme/               # Palet Light/Dark Mode & tipografi
         ├── models/              # Model ChatMessage
         ├── services/            # HTTP GET client ke backend/index.php
-        ├── providers/           # ChatProvider & penyimpanan SharedPreferences
-        ├── widgets/             # MikoAvatar, ChatBubble, TypingBubble, FloatingNavBar
+        ├── providers/           # ChatProvider, state animasi/mood, & SharedPreferences
+        ├── widgets/             # MikoAvatar, MikoAnimatedStage, ChatBubble, TypingBubble, FloatingNavBar
         └── screens/             # MainShell, HomeScreen, ChatScreen, HistoryScreen, SettingsScreen
 ```
 
@@ -154,6 +154,9 @@ Aplikasi klien Flutter bertema karakter anime **Miko Chan** (21 tahun, pecinta b
   - Kartu **Tentang Miko Chan** berisi banner ilustrasi (bisa diklik / ikon kaca pembesar untuk *zoom* ukuran penuh), biodata singkat, serta daftar *Fun Facts*.
   - **Quick Topics** untuk langsung memulai percakapan dengan satu ketukan.
 - **Chat AI (`chat_screen.dart`)**:
+  - **Panggung Animasi Interaktif Miko Chan (`MikoAnimatedStage`)** di bagian atas halaman chat (dapat di-*collapse*/*expand*):
+    - Bernapas halus & berkedip otomatis saat *idle*, *lip-sync* mulut saat membalas pesan, dan deteksi ekspresi otomatis (*Idle*, *Happy*, *Thinking*, *Shy*) berdasarkan status loading maupun isi balasan.
+    - Dilengkapi **3 variasi pose tangan** (menggenggam di depan sebagai pose default, melambai dengan siku tertekuk saat menyapa/senang, serta lengan terbuka ekspresif saat berpikir/berbicara) dan reaksi interaktif saat karakter diketuk (*tap*).
   - Bubble chat responsif dengan animasi mengetik (`TypingBubble`) dan animasi munculnya pesan.
   - *Quick-reply chips* di atas kolom input, tombol salin teks, serta penanganan error HTTP (`400`, `401`, `405`, `500`) dan timeout.
   - Toggle **`{ } JSON`** untuk melihat payload JSON asli dari server `index.php` beserta HTTP status code.
@@ -171,7 +174,8 @@ frontend/
 ├── assets/
 │   └── images/
 │       ├── miko_chan.png            # Avatar profil Miko Chan
-│       └── miko_illustration.png    # Banner ilustrasi berkebun Miko Chan
+│       ├── miko_illustration.png    # Banner ilustrasi berkebun Miko Chan
+│       └── miko_anim/               # 21 sprite PNG transparan (ekspresi, lip-sync, & 3 variasi pose tangan)
 ├── pubspec.yaml                     # Dependensi: http, provider, shared_preferences, google_fonts
 └── lib/
     ├── main.dart                    # Entry point, Provider & ThemeMode setup
@@ -182,9 +186,10 @@ frontend/
     ├── services/
     │   └── abot_api_service.dart    # HTTP GET client ke index.php
     ├── providers/
-    │   └── chat_providers.dart      # State management & penyimpanan SharedPreferences
+    │   └── chat_providers.dart      # State management, mood/animasi Miko Chan, & SharedPreferences
     ├── widgets/
     │   ├── miko_avatar.dart         # Widget foto profil bulat dengan stroke
+    │   ├── miko_animated_stage.dart # Panggung animasi 2D interaktif Miko Chan (multi-pose & lip-sync)
     │   ├── chat_bubble.dart         # Bubble chat user/bot & blok Raw JSON
     │   ├── typing_bubble.dart       # Animasi indikator mengetik
     │   └── floating_nav_bar.dart    # Bottom navigation bar mengambang
